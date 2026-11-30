@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tracked emails</h1>
+<div class="columns">
+<section class="card">
+<h2>Create tracked email</h2>
+<form data-api="/api/emails">
+<label>Label<input name="label" required maxlength="120" placeholder="Recruiter follow-up"></label>
+<label>Recipient<input name="recipient" type="email" required maxlength="254"></label>
+<label>Subject<input name="subject" required maxlength="240"></label>
+<button>Create pixel</button>
+<p class="error" role="alert"></p>
+</form>
+<div id="result" hidden>
+<label>Pixel HTML<textarea id="generated" readonly rows="3"></textarea></label>
+<div class="actions"><button data-copy="generated">Copy HTML</button><a id="email-detail">View email</a></div>
+</div>
+</section>
+<section class="card">
+<h2>Activity on this page</h2>
+<canvas id="activity" data-opens="{{ emails|sum(attribute='total_opens') }}" data-clicks="{{ emails|sum(attribute='clicks') }}" aria-label="Opens and clicks" role="img"></canvas>
+<p>{{ emails|sum(attribute='total_opens') }} opens · {{ emails|sum(attribute='clicks') }} clicks</p>
+</section>
+</div>
+<section class="card">
+<h2>Emails</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Label</th><th>Recipient</th><th>Status</th><th>Opens</th><th>Clicks</th></tr></thead>
+<tbody>{% for email in emails %}<tr><td><a href="/emails/{{ email.id }}">{{ email.label }}</a></td>
+<td>{{ email.recipient }}</td><td><span class="badge">{{ email.status }}</span></td>
+<td>{{ email.total_opens }}</td><td>{{ email.clicks }}</td></tr>
+{% else %}<tr><td colspan="5">Create a tracked email to get started.</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="actions">{% if page > 1 %}<a href="/?page={{ page - 1 }}">Previous</a>{% endif %}{% if more %}<a href="/?page={{ page + 1 }}">Next</a>{% endif %}</div>
+</section>
+{% endblock %}
