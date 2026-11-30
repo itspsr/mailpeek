@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-label="MailPeek timeline mockup">
+<rect width="840" height="360" rx="18" fill="#0a1020"/>
+<rect x="30" y="108" width="780" height="218" rx="14" fill="#131e33" stroke="#293951"/>
+<g font-family="sans-serif" fill="#e2e8f0">
+<text x="30" y="52" font-size="25" fill="#5eead4">MailPeek</text>
+<text x="30" y="88" font-size="28" font-weight="bold">Project update</text>
+<text x="52" y="147" font-size="22">Timeline</text>
+<text x="52" y="189" font-size="16" fill="#a5b4fc">Event</text><text x="265" y="189" font-size="16" fill="#a5b4fc">UTC timestamp</text><text x="555" y="189" font-size="16" fill="#a5b4fc">Signal</text>
+<path d="M52 205h730 M52 260h730" stroke="#293951"/>
+<text x="52" y="238" font-size="16">Click</text><text x="265" y="238" font-size="16">14:23:01</text><text x="555" y="238" font-size="16">Unclassified</text>
+<text x="52" y="293" font-size="16">Open</text><text x="265" y="293" font-size="16">14:21:52</text><text x="555" y="293" font-size="16" fill="#5eead4">Possibly automated</text>
+</g></svg>
