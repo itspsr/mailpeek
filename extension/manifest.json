@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "MailPeek for Gmail",
+  "version": "0.1.0",
+  "description": "Insert a tracking pixel from your own MailPeek instance.",
+  "permissions": ["storage"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "action": {"default_popup": "options.html"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{"matches": ["https://mail.google.com/*"], "js": ["gmail.js"], "run_at": "document_idle"}]
+}
