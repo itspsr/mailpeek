@@ -26,6 +26,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build
-      - run: curl --retry 8 --retry-connrefused --fail http://localhost:8000/health
+      - run: curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 --fail http://localhost:8000/health
       - run: docker compose logs
         if: failure()
