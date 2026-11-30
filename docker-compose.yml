@@ -1,0 +1,21 @@
+services:
+  mailpeek:
+    build: .
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+      DATABASE_URL: ${MAILPEEK_DOCKER_DATABASE_URL:-sqlite:////data/mailpeek.db}
+      STORE_IP: ${STORE_IP:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      EXTENSION_TOKEN: ${EXTENSION_TOKEN:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - mailpeek-data:/data
+    restart: unless-stopped
+volumes:
+  mailpeek-data:
