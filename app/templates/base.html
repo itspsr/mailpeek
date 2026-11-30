@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ request.session.get('csrf', '') }}">
+<title>{% block title %}MailPeek{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+<script defer src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script defer src="{{ url_for('static', path='dashboard.js') }}"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/">Mail<span>Peek</span></a>
+{% if request.session.get('admin') %}
+<div class="actions"><a href="/api/export.csv">Export CSV</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ request.session.csrf }}"><button class="secondary">Sign out</button></form></div>
+{% endif %}</nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
