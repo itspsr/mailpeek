@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ email.label }} · MailPeek{% endblock %}
+{% block content %}
+<a href="/">← Tracked emails</a>
+<h1>{{ email.label }}</h1>
+<p>{{ email.recipient }} · {{ email.subject }}</p>
+<div class="columns">
+<section class="card">
+<h2>Tracking pixel</h2>
+<p>{{ email.total_opens }} total opens · {{ email.unique_opens }} unique · {{ email.clicks }} clicks</p>
+<p>First open {{ email.first_opened or '—' }}<br>Last open {{ email.last_opened or '—' }}</p>
+<textarea id="pixel" aria-label="Pixel HTML" readonly rows="3">{{ pixel }}</textarea>
+<button data-copy="pixel">Copy HTML</button>
+</section>
+<section class="card">
+<h2>Tracked links</h2>
+<form data-api="/api/links">
+<input type="hidden" name="email_id" value="{{ email.id }}">
+<label>Destination<input name="destination" type="url" required maxlength="2048"></label>
+<button>Create tracked link</button><p class="error" role="alert"></p>
+</form>
+<div id="result" hidden><label>New link<input id="generated" readonly></label>
+<button data-copy="generated">Copy link</button></div>
+{% for link in links %}<label>{{ link.destination }}<input id="link-{{ link.id }}" readonly value="{{ origin }}/r/{{ link.id }}"></label>
+<button class="secondary" data-copy="link-{{ link.id }}">Copy link</button>{% endfor %}
+</section>
+</div>
+<section class="card">
+<h2>Timeline</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Event</th><th>UTC timestamp</th><th>Signal</th><th>User agent</th></tr></thead>
+<tbody>{% for event in events %}<tr><td>{{ event.kind|capitalize }}</td><td>{{ event.timestamp|event_time }}</td>
+<td>{{ 'Possibly automated' if event.possibly_automated else 'Unclassified' }}</td><td>{{ event.user_agent }}</td></tr>
+{% else %}<tr><td colspan="4">No events recorded yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% endblock %}
