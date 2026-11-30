@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="MailPeek. Self-hosted email analytics.">
+<defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0a1020"/><stop offset="1" stop-color="#25335a"/></linearGradient></defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<circle cx="1010" cy="320" r="210" fill="#172b44" stroke="#36486a" stroke-width="2"/>
+<circle cx="1010" cy="320" r="164" fill="#1c3850" stroke="#395d73" stroke-width="2"/>
+<rect x="891" y="243" width="238" height="154" rx="22" fill="#5eead4"/>
+<path d="M895 259l115 83 115-83" fill="none" stroke="#123247" stroke-width="10" stroke-linejoin="round"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="90" y="300" fill="#eff6ff" font-size="120" font-weight="bold">Mail<tspan fill="#5eead4">Peek</tspan></text>
+<text x="98" y="370" fill="#b8c8df" font-size="36">Self-hosted email analytics</text>
+<text x="98" y="439" fill="#a5b4fc" font-size="24" letter-spacing="3">OPENS · CLICKS · YOUR SERVER</text>
+</g></svg>
