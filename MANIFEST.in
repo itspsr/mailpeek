@@ -1,0 +1,3 @@
+include requirements.txt README.md LICENSE
+graft extension
+graft docs
