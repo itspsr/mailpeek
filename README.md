@@ -71,7 +71,9 @@ curl --fail http://localhost:8000/health
 
 The dashboard works in Android or iOS browsers. Host it on a reachable HTTPS
 server to view it from your phone and receive signals from outside your
-network. To run a local SQLite demo on Android with a current Termux build:
+network. Before shipping UI changes, run the
+[Android browser QA checklist](docs/android-browser-qa.md) in Chrome and
+Firefox. To run a local SQLite demo on Android with a current Termux build:
 
 ```sh
 pkg update
