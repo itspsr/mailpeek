@@ -29,9 +29,11 @@ document.querySelectorAll("form[data-api]").forEach(form => {
   });
 });
 document.querySelectorAll("[data-copy]").forEach(button => {
+  const initial = button.textContent;
+  let resetFeedback;
   button.addEventListener("click", async () => {
     const field = document.getElementById(button.dataset.copy);
-    const initial = button.textContent;
+    clearTimeout(resetFeedback);
     try {
       await navigator.clipboard.writeText(field.value);
       button.textContent = "Copied";
@@ -40,7 +42,7 @@ document.querySelectorAll("[data-copy]").forEach(button => {
       field.select();
       button.textContent = "Selected";
     }
-    setTimeout(() => { button.textContent = initial; }, 1400);
+    resetFeedback = setTimeout(() => { button.textContent = initial; }, 1400);
   });
 });
 const chart = document.getElementById("activity");
@@ -55,3 +57,12 @@ if (chart && window.Chart) {
     options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}},
   });
 }
+
+const eventTime = new Intl.DateTimeFormat(undefined, {
+  year: "numeric", month: "short", day: "numeric", hour: "numeric",
+  minute: "2-digit", second: "2-digit", timeZoneName: "short",
+});
+document.querySelectorAll("time[data-local]").forEach(time => {
+  time.title = time.dateTime;
+  time.textContent = eventTime.format(new Date(time.dateTime));
+});
