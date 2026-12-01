@@ -2,7 +2,7 @@ import base64
 from datetime import UTC, datetime
 
 import httpx
-from sqlalchemy import case, func, select
+from sqlalchemy import case, func, or_, select
 from user_agents import parse
 
 from app.models import Email, Event
@@ -38,7 +38,7 @@ def pixel_html(origin, email_id):
     return f'<img src="{pixel_url(origin, email_id)}" width="1" height="1" alt="">'
 
 
-def emails_with_stats(db, email_id=None, limit=None, offset=0):
+def emails_with_stats(db, email_id=None, limit=None, offset=0, *, search="", status=""):
     opens = case((Event.kind == "open", Event.timestamp))
     aggregates = select(
         Event.email_id,
@@ -50,6 +50,20 @@ def emails_with_stats(db, email_id=None, limit=None, offset=0):
     query = select(Email, aggregates).outerjoin(aggregates, Email.id == aggregates.c.email_id)
     if email_id is not None:
         query = query.where(Email.id == email_id)
+    if search:
+        query = query.where(or_(
+            Email.label.icontains(search, autoescape=True),
+            Email.recipient.icontains(search, autoescape=True),
+            Email.subject.icontains(search, autoescape=True),
+        ))
+    if status:
+        opens_count = func.coalesce(aggregates.c.opens, 0)
+        clicks_count = func.coalesce(aggregates.c.clicks, 0)
+        query = query.where({
+            "Sent": (opens_count == 0) & (clicks_count == 0),
+            "Opened": (opens_count > 0) & (clicks_count == 0),
+            "Clicked": clicks_count > 0,
+        }[status])
     query = query.order_by(Email.created_at.desc(), Email.id).limit(limit).offset(offset)
     return [
         {"id": email.id, "label": email.label, "recipient": email.recipient,
