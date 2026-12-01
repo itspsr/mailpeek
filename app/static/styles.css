@@ -32,3 +32,4 @@ td,th{padding:.65rem;border-bottom:1px solid #293951;overflow-wrap:anywhere}
 .filters label:has(input){flex:1 1 14rem}
 .filters input:not([type=hidden]),.filters select{margin:.3rem 0 0}
 .filters select{display:block;max-width:100%;padding:.65rem .75rem;background:#0b1425;border:1px solid #41516b;border-radius:.5rem;color:#f8fafc}
+.activity-fallback meter{display:block;width:100%;height:1.2rem;accent-color:#5eead4}
