@@ -47,6 +47,7 @@ document.querySelectorAll("[data-copy]").forEach(button => {
 });
 const chart = document.getElementById("activity");
 if (chart && window.Chart) {
+  chart.hidden = false;
   new Chart(chart, {
     type: "bar",
     data: {
@@ -56,6 +57,7 @@ if (chart && window.Chart) {
     },
     options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}},
   });
+  document.getElementById("activity-fallback").hidden = true;
 }
 
 const eventTime = new Intl.DateTimeFormat(undefined, {
