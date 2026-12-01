@@ -18,8 +18,15 @@
 </section>
 <section class="card">
 <h2>Activity on this page</h2>
-<canvas id="activity" data-opens="{{ emails|sum(attribute='total_opens') }}" data-clicks="{{ emails|sum(attribute='clicks') }}" aria-label="Opens and clicks" role="img"></canvas>
-<p>{{ emails|sum(attribute='total_opens') }} opens · {{ emails|sum(attribute='clicks') }} clicks</p>
+{% set opens = emails|sum(attribute='total_opens') %}
+{% set clicks = emails|sum(attribute='clicks') %}
+<canvas id="activity" data-opens="{{ opens }}" data-clicks="{{ clicks }}" aria-label="Opens and clicks" role="img" hidden></canvas>
+<div id="activity-fallback" class="activity-fallback">
+{% set maximum = [opens, clicks, 1]|max %}
+<label>Opens <meter value="{{ opens }}" max="{{ maximum }}">{{ opens }}</meter></label>
+<label>Clicks <meter value="{{ clicks }}" max="{{ maximum }}">{{ clicks }}</meter></label>
+</div>
+<p>{{ opens }} opens · {{ clicks }} clicks</p>
 </section>
 </div>
 <section class="card">
