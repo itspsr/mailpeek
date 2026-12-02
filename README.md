@@ -14,17 +14,29 @@
 **MailPeek is a self-hosted email open tracker and Mailtrack alternative for tracking image loads and link clicks from your own server.** Use it when you want an email tracking signal similar to a read receipt, with the raw events available for review.
 
 - 📨 Paste a tracking pixel into HTML email or insert it using the desktop Gmail extension.
-- 📊 Review opens, redirects and possibly automated events on mobile or desktop.
+- 📊 Search tracked emails, filter by status, and inspect open or click events in your local time.
 - 🔒 Store analytics in SQLite or PostgreSQL. IP storage is off by default.
 - 📦 Export CSV and optionally notify Telegram or a webhook.
 
+## Live demo
+
+[**Open the interactive MailPeek demo**](https://itspsr.github.io/mailpeek/)
+
+Create a demo email, simulate an open and a click, filter the timeline, and export sample events as CSV. The browser keeps demo data locally. For a real tracking-pixel request and redirect, [run the full MailPeek app with demo data](docs/demo-guide.md).
+
+![Interactive MailPeek demo showing creation, simulated activity, and filters](docs/mailpeek-demo.gif)
+
 ## Screenshots
 
-| Dashboard | Event timeline |
+| Desktop dashboard | Mobile dashboard |
 | --- | --- |
-| ![Dashboard mockup](docs/dashboard.svg) | ![Timeline mockup](docs/timeline.svg) |
+| ![MailPeek desktop dashboard with synthetic email activity](docs/mailpeek-dashboard.png) | ![MailPeek mobile dashboard](docs/mailpeek-mobile.png) |
 
-The gallery shows illustrated mockups. To use real screenshots, run `mailpeek seed-demo`, capture both pages with synthetic data and replace the two image references above with files in `docs/`.
+![MailPeek email detail and event timeline](docs/mailpeek-timeline.png)
+
+![Walkthrough of dashboard search, status and timeline filters](docs/mailpeek-walkthrough.gif)
+
+Captured from MailPeek using synthetic data.
 
 ## Deploy
 
@@ -71,7 +83,9 @@ curl --fail http://localhost:8000/health
 
 The dashboard works in Android or iOS browsers. Host it on a reachable HTTPS
 server to view it from your phone and receive signals from outside your
-network. To run a local SQLite demo on Android with a current Termux build:
+network. Use the [Android browser QA checklist](docs/android-browser-qa.md) to verify changes in Chrome and Firefox.
+
+To run a local SQLite demo on Android with a current Termux build:
 
 ```sh
 pkg update

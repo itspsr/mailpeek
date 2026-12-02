@@ -18,19 +18,36 @@
 </section>
 <section class="card">
 <h2>Activity on this page</h2>
-<canvas id="activity" data-opens="{{ emails|sum(attribute='total_opens') }}" data-clicks="{{ emails|sum(attribute='clicks') }}" aria-label="Opens and clicks" role="img"></canvas>
-<p>{{ emails|sum(attribute='total_opens') }} opens · {{ emails|sum(attribute='clicks') }} clicks</p>
+{% set opens = emails|sum(attribute='total_opens') %}
+{% set clicks = emails|sum(attribute='clicks') %}
+<canvas id="activity" data-opens="{{ opens }}" data-clicks="{{ clicks }}" aria-label="Opens and clicks" role="img" hidden></canvas>
+<div id="activity-fallback" class="activity-fallback">
+{% set maximum = [opens, clicks, 1]|max %}
+<label>Opens <meter value="{{ opens }}" max="{{ maximum }}">{{ opens }}</meter></label>
+<label>Clicks <meter value="{{ clicks }}" max="{{ maximum }}">{{ clicks }}</meter></label>
+</div>
+<p>{{ opens }} opens · {{ clicks }} clicks</p>
 </section>
 </div>
 <section class="card">
 <h2>Emails</h2>
+<form method="get" action="/" class="filters">
+<label>Search emails<input type="search" name="q" value="{{ q }}" maxlength="254" placeholder="Label, recipient or subject"></label>
+<label>Status<select name="status">
+<option value="">All statuses</option>
+{% for option in ('Sent', 'Opened', 'Clicked') %}
+<option{% if status == option %} selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select></label>
+<div class="actions"><button>Filter</button>{% if q or status %}<a href="/">Clear</a>{% endif %}</div>
+</form>
 <div class="table-scroll"><table>
 <thead><tr><th>Label</th><th>Recipient</th><th>Status</th><th>Opens</th><th>Clicks</th></tr></thead>
 <tbody>{% for email in emails %}<tr><td><a href="/emails/{{ email.id }}">{{ email.label }}</a></td>
 <td>{{ email.recipient }}</td><td><span class="badge">{{ email.status }}</span></td>
 <td>{{ email.total_opens }}</td><td>{{ email.clicks }}</td></tr>
-{% else %}<tr><td colspan="5">Create a tracked email to get started.</td></tr>{% endfor %}</tbody>
+{% else %}<tr><td colspan="5">{% if q or status %}No emails match your filters.{% elif previous %}No emails on this page.{% else %}Create a tracked email to get started.{% endif %}</td></tr>{% endfor %}</tbody>
 </table></div>
-<div class="actions">{% if page > 1 %}<a href="/?page={{ page - 1 }}">Previous</a>{% endif %}{% if more %}<a href="/?page={{ page + 1 }}">Next</a>{% endif %}</div>
+<div class="actions">{% if previous %}<a href="{{ previous }}">Previous</a>{% endif %}{% if next %}<a href="{{ next }}">Next</a>{% endif %}</div>
 </section>
 {% endblock %}

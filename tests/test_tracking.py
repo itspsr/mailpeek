@@ -90,3 +90,38 @@ def test_authentication_and_csrf(client):
     assert client.get("/api/emails", headers=token).status_code == 401
     sign_in(client)
     assert client.post("/api/emails", json={}).status_code == 403
+
+
+def test_dashboard_filters_preserve_pagination(client):
+    sign_in(client)
+    with Session(client.app.state.engine) as db:
+        db.add_all([
+            Email(label=f"Example {index}", recipient="person@example.org", subject="Match & Find")
+            for index in range(51)
+        ])
+        db.add(Email(label="Excluded", recipient="other@example.org", subject="Other"))
+        db.commit()
+
+    page = client.get("/", params={"q": "mAtCh &", "status": "Sent"}).text
+    assert "Excluded" not in page
+    assert "q=mAtCh+%26&amp;status=Sent&amp;page=2" in page
+    assert "No emails match your filters." in client.get("/?q=match&status=Clicked").text
+    assert "No emails match your filters." in client.get("/?q=%25").text
+
+
+def test_dashboard_status_and_timeline_filter(client):
+    headers = sign_in(client)
+    email_id = create(client, headers)["id"]
+    with Session(client.app.state.engine) as db:
+        db.add_all([
+            Event(email_id=email_id, kind="open", user_agent="Open example"),
+            Event(email_id=email_id, kind="click", user_agent="Click example"),
+        ])
+        db.commit()
+
+    assert email_id in client.get("/?status=Clicked").text
+    assert email_id not in client.get("/?status=Opened").text
+    timeline = client.get(f"/emails/{email_id}?event=open").text
+    assert "Open example" in timeline
+    assert "Click example" not in timeline
+    assert "<time data-local datetime=" in timeline

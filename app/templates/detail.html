@@ -27,11 +27,19 @@
 </div>
 <section class="card">
 <h2>Timeline</h2>
+<form method="get" class="filters">
+<label>Event type<select name="event">
+<option value="">All events</option>
+<option value="open"{% if event_filter == 'open' %} selected{% endif %}>Opens</option>
+<option value="click"{% if event_filter == 'click' %} selected{% endif %}>Clicks</option>
+</select></label>
+<button>Filter timeline</button>
+</form>
 <div class="table-scroll"><table>
-<thead><tr><th>Event</th><th>UTC timestamp</th><th>Signal</th><th>User agent</th></tr></thead>
-<tbody>{% for event in events %}<tr><td>{{ event.kind|capitalize }}</td><td>{{ event.timestamp|event_time }}</td>
+<thead><tr><th>Event</th><th>Time</th><th>Signal</th><th>User agent</th></tr></thead>
+<tbody>{% for event in events %}<tr><td>{{ event.kind|capitalize }}</td><td><time data-local datetime="{{ event.timestamp|event_time }}">{{ event.timestamp|event_time }}</time></td>
 <td>{{ 'Possibly automated' if event.possibly_automated else 'Unclassified' }}</td><td>{{ event.user_agent }}</td></tr>
-{% else %}<tr><td colspan="4">No events recorded yet.</td></tr>{% endfor %}</tbody>
+{% else %}<tr><td colspan="4">{% if event_filter %}No matching events.{% else %}No events recorded yet.{% endif %}</td></tr>{% endfor %}</tbody>
 </table></div>
 </section>
 {% endblock %}
