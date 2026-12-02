@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try MailPeek, the open-source email open and click tracker, using sample data.">
+<title>MailPeek · Interactive demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#131e33;--line:#293951;--ink:#edf4ff;--muted:#b9c8df;--accent:#5eead4;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:#0d1628}nav,main{max-width:1130px;margin:auto;padding:1rem clamp(1rem,4vw,2.2rem)}nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.brand{font-size:1.45rem;font-weight:760;color:var(--ink);text-decoration:none}.brand span,.count{color:var(--accent)}.navlinks,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}main{padding-top:clamp(1.75rem,6vw,3.8rem);padding-bottom:3rem}h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.06em;line-height:1.04;margin:0 0 .7rem}h2{font-size:1.1rem;margin:0 0 .75rem}p{margin:.35rem 0 .9rem;color:var(--muted)}.workspace{display:grid;gap:1rem;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);margin-top:1.5rem;align-items:start}.stack{display:grid;gap:1rem;min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1rem;min-width:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:1rem}.metrics div{border-bottom:1px solid var(--line);padding:.35rem .2rem .7rem}.count{display:block;font-size:1.65rem;line-height:1.25}.metrics span{font-size:.875rem;color:var(--muted)}label{display:block;font-size:.9rem;margin:.3rem 0}.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}.filters label:first-child{flex:1 1 10rem}input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:#0a1426;border:1px solid #496079;border-radius:.48rem;margin:.28rem 0 .65rem;padding:.5rem .6rem}textarea{resize:vertical;font: .83rem/1.45 ui-monospace,monospace}button{font:inherit;font-weight:650;border:1px solid transparent;border-radius:.48rem;padding:.46rem .75rem;background:var(--accent);color:#062724;cursor:pointer}button.secondary{background:#0f182a;color:var(--ink);border-color:#496079}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b7bfff;outline-offset:2px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}th,td{padding:.56rem .42rem;border-bottom:1px solid var(--line)}td:first-child{min-width:140px}td button{padding:0;text-align:left;color:var(--accent);background:none;border:none;text-decoration:underline}.status{white-space:nowrap}.subtle{color:var(--muted);font-size:.875rem}.event-list{padding-left:1.2rem;margin:.7rem 0}.event-list li{padding:.35rem 0}.detail-title{overflow-wrap:anywhere}.detail-label{font-weight:600}.feedback{min-height:1.5em;margin:.55rem 0 0}[hidden]{display:none!important}@media(max-width:720px){.workspace{grid-template-columns:1fr}.navlinks,.actions{gap:.65rem}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="brand" href="./">Mail<span>Peek</span></a><div class="navlinks"><a href="https://github.com/itspsr/mailpeek">GitHub</a><a href="https://github.com/itspsr/mailpeek#quick-start">Run on your server</a></div></nav></header>
+<main>
+<h1>Try MailPeek</h1>
+<p>Create a tracking example and see how opens and clicks appear in your dashboard. This demo uses browser-local sample data and simulates email activity.</p>
+<div class="workspace">
+<div class="stack">
+<section class="card" aria-labelledby="emails-title">
+<h2 id="emails-title">Tracked emails</h2>
+<div class="metrics" aria-label="Demo activity totals">
+<div><strong class="count" id="email-count">0</strong><span>Emails</span></div>
+<div><strong class="count" id="open-count">0</strong><span>Opens</span></div>
+<div><strong class="count" id="click-count">0</strong><span>Clicks</span></div>
+</div>
+<div class="filters">
+<label>Search emails<input id="search" type="search" placeholder="Label, recipient or subject"></label>
+<label>Status<select id="status"><option value="">All statuses</option><option>Sent</option><option>Opened</option><option>Clicked</option></select></label>
+</div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Opens</th><th scope="col">Clicks</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="card">
+<h2>Refresh demo data</h2>
+<p>Download the sample events or restore the original examples.</p>
+<div class="actions"><button type="button" class="secondary" id="export">Download CSV</button><button type="button" class="secondary" id="reset">Reset demo</button></div>
+</section>
+</div>
+<div class="stack">
+<section class="card" aria-labelledby="compose-title">
+<h2 id="compose-title">Create a demo email</h2>
+<form id="compose">
+<label>Label<input name="label" required maxlength="120" placeholder="Recruiter follow-up"></label>
+<label>Recipient<input name="recipient" type="email" required maxlength="254" value="reader@example.org"></label>
+<label>Subject<input name="subject" required maxlength="240" placeholder="Project update"></label>
+<button>Create demo email</button>
+</form>
+</section>
+<section class="card" id="detail" aria-labelledby="detail-title">
+<h2 class="detail-title" id="detail-title"></h2>
+<p id="detail-subtitle"></p>
+<div class="actions"><button type="button" id="open">Simulate open</button><button type="button" id="click" class="secondary">Simulate click</button></div>
+<label class="detail-label">Example pixel HTML<textarea id="pixel" rows="2" readonly></textarea></label>
+<button type="button" id="copy" class="secondary">Copy HTML</button>
+<p class="feedback subtle" id="feedback" aria-live="polite"></p>
+<label>Timeline filter<select id="event-filter"><option value="">All events</option><option value="open">Opens</option><option value="click">Clicks</option></select></label>
+<ul class="event-list" id="timeline"></ul>
+</section>
+</div>
+</div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const storageKey = "mailpeek-interactive-demo-v1";
+const formatTime = new Intl.DateTimeFormat(undefined, {dateStyle:"medium",timeStyle:"short"});
+function seed() {
+  const event = (kind, minutes) => ({kind, time:Date.now() - minutes * 60000});
+  return [
+    {id:"newsletter",label:"Design newsletter",recipient:"design@example.org",subject:"December edition",events:[event("open",45),event("click",42)]},
+    {id:"update",label:"Project update",recipient:"team@example.org",subject:"Milestone review",events:[event("open",30),event("open",27)]},
+    {id:"welcome",label:"Welcome email",recipient:"reader@example.org",subject:"Getting started",events:[]},
+  ];
+}
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved) && saved.length && saved.every(email => Array.isArray(email.events))) return saved;
+  } catch {}
+  return seed();
+}
+let emails = load();
+let selected = emails[0].id;
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(emails)); } catch {}
+}
+function counts(email) {
+  return {open:email.events.filter(event => event.kind === "open").length,
+    click:email.events.filter(event => event.kind === "click").length};
+}
+function statusFor(count) { return count.click ? "Clicked" : count.open ? "Opened" : "Sent"; }
+function cell(row, text) {
+  const td = document.createElement("td");
+  td.textContent = text;
+  row.append(td);
+  return td;
+}
+function render() {
+  const query = $("search").value.toLowerCase().trim();
+  const status = $("status").value;
+  $("rows").replaceChildren();
+  let opens = 0, clicks = 0;
+  for (const email of emails) {
+    const count = counts(email);
+    opens += count.open;
+    clicks += count.click;
+    const state = statusFor(count);
+    if (status && status !== state) continue;
+    if (query && ![email.label,email.recipient,email.subject].some(value => value.toLowerCase().includes(query))) continue;
+    const row = document.createElement("tr");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = email.label;
+    button.setAttribute("aria-pressed", String(email.id === selected));
+    button.onclick = () => {
+      selected = email.id;
+      $("feedback").textContent = "";
+      $("event-filter").value = "";
+      render();
+      $("detail").scrollIntoView({block:"nearest"});
+      $("detail-title").setAttribute("tabindex","-1");
+      $("detail-title").focus({preventScroll:true});
+    };
+    cell(row,"").append(button);
+    cell(row,state).className = "status";
+    cell(row,count.open);
+    cell(row,count.click);
+    $("rows").append(row);
+  }
+  if (!$("rows").children.length) {
+    const row = document.createElement("tr");
+    cell(row,"No emails match your filters.").colSpan = 4;
+    $("rows").append(row);
+  }
+  $("email-count").textContent = emails.length;
+  $("open-count").textContent = opens;
+  $("click-count").textContent = clicks;
+  const email = emails.find(item => item.id === selected);
+  $("detail-title").textContent = email.label;
+  $("detail-subtitle").textContent = email.subject;
+  $("pixel").value = '<img src="https://mailpeek.example/track/open/' + email.id + '.png" width="1" height="1" alt="">';
+  $("timeline").replaceChildren();
+  const filter = $("event-filter").value;
+  const timeline = email.events.filter(event => !filter || event.kind === filter).slice().reverse();
+  for (const event of timeline) {
+    const li = document.createElement("li");
+    li.textContent = (event.kind === "open" ? "Open" : "Click") + " · " + formatTime.format(event.time);
+    $("timeline").append(li);
+  }
+  if (!timeline.length) {
+    const li = document.createElement("li");
+    li.textContent = "No matching events.";
+    $("timeline").append(li);
+  }
+}
+$("compose").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = new FormData(event.currentTarget);
+  const label = input.get("label").trim();
+  const subject = input.get("subject").trim();
+  if (!label || !subject) {
+    $("feedback").textContent = "Enter a label and subject.";
+    return;
+  }
+  selected = globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+  emails.unshift({id:selected,label,recipient:input.get("recipient"),subject,events:[]});
+  event.currentTarget.reset();
+  $("search").value = "";
+  $("status").value = "";
+  $("event-filter").value = "";
+  $("feedback").textContent = "Demo email created. Simulate an open or click.";
+  save();
+  render();
+  $("detail").scrollIntoView({block:"nearest"});
+});
+for (const kind of ["open","click"]) {
+  $(kind).addEventListener("click", () => {
+    emails.find(email => email.id === selected).events.push({kind,time:Date.now()});
+    $("event-filter").value = "";
+    $("feedback").textContent = "Simulated " + kind + " added.";
+    save();
+    render();
+  });
+}
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("pixel").value);
+    $("feedback").textContent = "Example HTML copied.";
+  } catch {
+    $("pixel").focus();
+    $("pixel").select();
+    $("feedback").textContent = "Example HTML selected for manual copy.";
+  }
+});
+$("reset").addEventListener("click", () => {
+  emails = seed();
+  selected = emails[0].id;
+  for (const id of ["search","status","event-filter"]) $(id).value = "";
+  $("feedback").textContent = "Demo data restored.";
+  save();
+  render();
+});
+$("export").addEventListener("click", () => {
+  const csv = value => '"' + String(value).replace(/^[\s]*[=+@-]/, char => "'" + char).replaceAll('"','""') + '"';
+  const rows = [["email_id","label","event","timestamp"]];
+  for (const email of emails) {
+    for (const event of email.events) rows.push([email.id,email.label,event.kind,new Date(event.time).toISOString()]);
+  }
+  const url = URL.createObjectURL(new Blob([rows.map(row => row.map(csv).join(",")).join("\r\n")],{type:"text/csv"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "mailpeek-demo.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+$("search").addEventListener("input", render);
+$("status").addEventListener("change", render);
+$("event-filter").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
