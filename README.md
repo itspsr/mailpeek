@@ -18,6 +18,14 @@
 - 🔒 Store analytics in SQLite or PostgreSQL. IP storage is off by default.
 - 📦 Export CSV and optionally notify Telegram or a webhook.
 
+## Live demo
+
+[**Open the interactive MailPeek demo**](https://itspsr.github.io/mailpeek/)
+
+Create a demo email, simulate an open and a click, filter the timeline, and export sample events as CSV. The browser keeps demo data locally. For a real tracking-pixel request and redirect, [run the full MailPeek app with demo data](docs/demo-guide.md).
+
+![Interactive MailPeek demo showing creation, simulated activity, and filters](docs/mailpeek-demo.gif)
+
 ## Screenshots
 
 | Desktop dashboard | Mobile dashboard |
